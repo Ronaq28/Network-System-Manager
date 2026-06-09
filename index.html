@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Network Manager</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="main-container">
+
+    <div class="sidebar">
+        <div class="logo">🤖 AI Manager</div>
+        <ul>
+            <li>🌐 Network Control</li>
+            <li>📡 WiFi Analysis</li>
+            <li>🖥️ System Control</li>
+            <li>⚡ Automation</li>
+        </ul>
+
+        <div class="chatbot-box">
+            <h4>💬 AI Chatbot</h4>
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-msg-bot">Hello, what do you want to ask?</div>
+            </div>
+            <div class="chat-input-row">
+                <input type="text" id="chatInput" placeholder="Type anything" />
+                <button onclick="sendChat()">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="content">
+
+        <div class="top-bar">
+            <div class="status-card">
+                <h3>🌍 Internet</h3>
+                <p id="internetStatus">Connected</p>
+            </div>
+            <div class="status-card">
+                <h3>📶 Network</h3>
+                <p id="networkName">WiFi Active</p>
+            </div>
+            <div class="status-card">
+                <h3>🖥️ IP Address</h3>
+                <p id="ipAddress">Loading...</p>
+            </div>
+        </div>
+
+        <div class="hero">
+            <h1>AI Voice-Controlled Smart Network & System Manager</h1>
+            <p>Control and monitor computer networks using Artificial Intelligence</p>
+            <button id="voiceBtn">🎤 Start Voice Command</button>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h2>🎙️ Voice Command</h2>
+                <div id="command" class="output">Waiting for command...</div>
+            </div>
+            <div class="card">
+                <h2>⚡ System Response</h2>
+                <div id="response" class="output">System response will appear here...</div>
+            </div>
+        </div>
+
+        <div class="network-panel">
+            <h2>📡 Live Network Monitoring</h2>
+            <div class="monitor-grid">
+                <div class="monitor-card">
+                    <h3>🌍 Ping Status</h3>
+                    <p id="pingBox">Loading...</p>
+                </div>
+                <div class="monitor-card">
+                    <h3>📶 WiFi Details</h3>
+                    <p id="wifiBox">Loading...</p>
+                </div>
+                <div class="monitor-card">
+                    <h3>🔗 Connected Devices</h3>
+                    <p id="deviceBox">Loading...</p>
+                </div>
+                <div class="monitor-card">
+                    <h3>🖥️ Active Ports</h3>
+                    <p id="portBox">Loading...</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+document.getElementById("voiceBtn").onclick = function () {
+    document.getElementById("command").innerText = "🎤 Listening...";
+    document.getElementById("response").innerText = "Processing command...";
+    fetch("/listen", { method: "POST" })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("command").innerText = data.command;
+        document.getElementById("response").innerText = data.response;
+    });
+}
+
+function loadNetworkData(){
+    fetch("/network_data")
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("pingBox").innerText = data.ping;
+        document.getElementById("wifiBox").innerText = data.wifi;
+        document.getElementById("deviceBox").innerText = data.devices;
+        document.getElementById("portBox").innerText = data.ports;
+        document.getElementById("ipAddress").innerText = data.ip;
+    });
+}
+
+loadNetworkData();
+setInterval(loadNetworkData, 10000);
+
+function sendChat() {
+    var input = document.getElementById("chatInput");
+    var msg = input.value.trim();
+    if (!msg) return;
+    var box = document.getElementById("chatMessages");
+
+    var userDiv = document.createElement("div");
+    userDiv.className = "chat-msg-user";
+    userDiv.innerText = msg;
+    box.appendChild(userDiv);
+    input.value = "";
+    box.scrollTop = box.scrollHeight;
+
+    var loadDiv = document.createElement("div");
+    loadDiv.className = "chat-msg-bot";
+    loadDiv.innerText = "Wait..I am thinking";
+    loadDiv.id = "loadingMsg";
+    box.appendChild(loadDiv);
+    box.scrollTop = box.scrollHeight;
+
+    fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: msg })
+    })
+    .then(r => r.json())
+    .then(data => {
+        var old = document.getElementById("loadingMsg");
+        if (old) old.remove();
+        var botDiv = document.createElement("div");
+        botDiv.className = "chat-msg-bot";
+        botDiv.innerText = data.response;
+        box.appendChild(botDiv);
+        box.scrollTop = box.scrollHeight;
+    })
+    .catch(() => {
+        var old = document.getElementById("loadingMsg");
+        if (old) old.innerText = "Error, please try again!.";
+    });
+}
+
+document.getElementById("chatInput").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") sendChat();
+});
+</script>
+
+</body>
+</html>

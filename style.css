@@ -1,0 +1,278 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:#020617;
+    color:white;
+}
+
+.main-container{
+    display:flex;
+    height:100vh;
+}
+
+.sidebar{
+    width:220px;
+    background:#000814;
+    padding:20px 15px;
+    border-right:2px solid #1e293b;
+    display:flex;
+    flex-direction:column;
+    overflow-y:auto;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:#38bdf8;
+    margin-bottom:25px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    padding:12px 8px;
+    font-size:16px;
+    margin-bottom:8px;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.sidebar ul li:hover{
+    background:#0f172a;
+    cursor:pointer;
+}
+
+.chatbot-box{
+    margin-top:30px;
+    border-top:1px solid #1e293b;
+    padding-top:15px;
+}
+
+.chatbot-box h4{
+    color:#38bdf8;
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+.chat-messages{
+    background:#020617;
+    border-radius:8px;
+    padding:10px;
+    height:200px;
+    overflow-y:auto;
+    font-size:12px;
+    margin-bottom:10px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.chat-msg-user{
+    background:#0ea5e9;
+    color:white;
+    padding:6px 10px;
+    border-radius:10px 10px 2px 10px;
+    align-self:flex-end;
+    max-width:90%;
+    word-break:break-word;
+}
+
+.chat-msg-bot{
+    background:#1e293b;
+    color:#cbd5e1;
+    padding:6px 10px;
+    border-radius:10px 10px 10px 2px;
+    align-self:flex-start;
+    max-width:90%;
+    word-break:break-word;
+}
+
+.chat-input-row{
+    display:flex;
+    gap:6px;
+}
+
+.chat-input-row input{
+    flex:1;
+    background:#1e293b;
+    border:1px solid #334155;
+    color:white;
+    padding:8px 10px;
+    border-radius:8px;
+    font-size:12px;
+    outline:none;
+}
+
+.chat-input-row input::placeholder{
+    color:#64748b;
+}
+
+.chat-input-row button{
+    background:#38bdf8;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:8px;
+    font-size:13px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.chat-input-row button:hover{
+    background:#0ea5e9;
+}
+
+.content{
+    flex:1;
+    padding:20px;
+    overflow:auto;
+}
+
+.top-bar{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.status-card{
+    background:#0f172a;
+    padding:15px;
+    border-radius:12px;
+    border:1px solid #1e293b;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.3);
+}
+
+.status-card h3{
+    color:#38bdf8;
+    margin-bottom:8px;
+    font-size:16px;
+}
+
+.status-card p{
+    font-size:14px;
+}
+
+.hero{
+    background:#0f172a;
+    padding:25px;
+    border-radius:15px;
+    margin-bottom:20px;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.3);
+}
+
+.hero h1{
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    color:#cbd5e1;
+    margin-bottom:20px;
+    font-size:15px;
+}
+
+button{
+    background:#38bdf8;
+    color:white;
+    border:none;
+    padding:14px 25px;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#0ea5e9;
+    transform:scale(1.03);
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.card{
+    background:#0f172a;
+    padding:18px;
+    border-radius:15px;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.3);
+}
+
+.card h2{
+    color:#38bdf8;
+    margin-bottom:15px;
+    font-size:20px;
+}
+
+.output{
+    background:#1e293b;
+    padding:15px;
+    border-radius:10px;
+    min-height:120px;
+    white-space:pre-wrap;
+    overflow:auto;
+    font-size:13px;
+}
+
+.network-panel{
+    background:#0f172a;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.3);
+}
+
+.network-panel h2{
+    color:#38bdf8;
+    margin-bottom:15px;
+    font-size:24px;
+}
+
+.monitor-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.monitor-card{
+    background:#1e293b;
+    padding:15px;
+    border-radius:12px;
+    min-height:180px;
+}
+
+.monitor-card h3{
+    color:#38bdf8;
+    margin-bottom:10px;
+    font-size:18px;
+}
+
+.monitor-card p{
+    white-space:pre-wrap;
+    overflow:auto;
+    max-height:120px;
+    font-size:12px;
+}
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-track{
+    background:#0f172a;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#38bdf8;
+    border-radius:10px;
+}
